@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WrapYourTrip — All Travel Sites, One Place</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #f9f8f5;
+    --surface: #ffffff;
+    --border: #e8e5df;
+    --text: #1a1916;
+    --muted: #7a7670;
+    --accent: #2d5a3d;
+    --accent-light: #eef4f0;
+    --tag-bg: #f2f0eb;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+ 
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+ 
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+ 
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+ 
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+ 
+  .logo span {
+    color: var(--text);
+  }
+ 
+  nav {
+    display: flex;
+    gap: 8px;
+  }
+ 
+  nav a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+ 
+  nav a:hover {
+    background: var(--tag-bg);
+    color: var(--text);
+  }
+ 
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2.5rem;
+    text-align: center;
+  }
+ 
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+ 
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+  }
+ 
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+ 
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 8px 8px 20px;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+ 
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: transparent;
+    color: var(--text);
+  }
+ 
+  .search-bar input::placeholder { color: var(--muted); }
+ 
+  .search-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+ 
+  .search-btn:hover { opacity: 0.85; }
+ 
+  .filter-tabs {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 1.5rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+ 
+  .filter-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+    user-select: none;
+  }
+ 
+  .filter-tab.active, .filter-tab:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+ 
+  .tab-icon { font-size: 15px; }
+ 
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+ 
+  .section {
+    margin-bottom: 3rem;
+  }
+ 
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+ 
+  .section-icon {
+    font-size: 18px;
+  }
+ 
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+  }
+ 
+  .section-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--tag-bg);
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+ 
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+ 
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1rem;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.18s;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: transparent;
+    transition: background 0.18s;
+  }
+ 
+  .card:hover {
+    border-color: #c8c4bd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+  }
+ 
+  .card:hover::before {
+    background: var(--accent);
+  }
+ 
+  .card-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'DM Serif Display', serif;
+    flex-shrink: 0;
+  }
+ 
+  .card-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.2;
+  }
+ 
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+ 
+  .card-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+ 
+  .tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    background: var(--tag-bg);
+    color: var(--muted);
+    border-radius: 4px;
+    font-weight: 500;
+  }
+ 
+  .tag.green {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+ 
+  .card-arrow {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 14px;
+    color: var(--border);
+    transition: color 0.18s, transform 0.18s;
+  }
+ 
+  .card:hover .card-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+ 
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+ 
+  .hidden { display: none !important; }
+ 
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1.25rem 1.5rem; }
+    main { padding: 0 1.25rem 3rem; }
+    .filter-tabs { padding: 0 1.25rem 1.25rem; }
+    nav { display: none; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="header-inner">
+    <div class="logo">WrapYour<span>Trip</span></div>
+    <nav>
+      <a href="#flights">Flights</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#trains">Trains</a>
+      <a href="#buses">Buses</a>
+      <a href="#packages">Packages</a>
+    </nav>
+  </div>
+</header>
+ 
+<section class="hero">
+  <p class="hero-eyebrow">All travel sites, one place</p>
+  <h1>Find the best deals<br>without the hassle</h1>
+  <p>Browse and compare top travel booking sites — flights, hotels, trains, buses and holiday packages.</p>
+  <div class="search-bar">
+    <input type="text" placeholder="Search by site name or type..." id="searchInput" oninput="filterCards()">
+    <button class="search-btn">Search</button>
+  </div>
+</section>
+ 
+<div class="filter-tabs">
+  <div class="filter-tab active" onclick="filterByTab(this, 'all')"><span class="tab-icon">✦</span> All sites</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'flights')"><span class="tab-icon">✈</span> Flights</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'hotels')"><span class="tab-icon">🏨</span> Hotels</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'trains')"><span class="tab-icon">🚂</span> Trains</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'buses')"><span class="tab-icon">🚌</span> Buses</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'packages')"><span class="tab-icon">🌴</span> Packages</div>
+</div>
+ 
+<main id="main">
+ 
+  <!-- FLIGHTS -->
+  <div class="section" data-category="flights" id="flights">
+    <div class="section-header">
+      <span class="section-icon">✈</span>
+      <h2 class="section-title">Flights</h2>
+      <span class="section-count">8 sites</span>
+    </div>
+    <div class="cards-grid">
+      <a class="card" href="https://www.makemytrip.com/flights" target="_blank" data-tags="flights domestic international">
+        <div class="card-logo" style="background:#FFE9EC;color:#E63946;">M</div>
+        <div class="card-name">MakeMyTrip</div>
+        <div class="card-desc">India's largest travel platform with great EMI offers</div>
+        <div class="card-tags"><span class="tag green">Popular</span><span class="tag">Domestic</span><span class="tag">Intl</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.goibibo.com/flights" target="_blank" data-tags="flights domestic international">
+        <div class="card-logo" style="background:#E8F4FD;color:#1A6FB3;">G</div>
+        <div class="card-name">GoIbibo</div>
+        <div class="card-desc">Instant discounts with Go Cash rewards</div>
+        <div class="card-tags"><span class="tag">Domestic</span><span class="tag">Intl</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.cleartrip.com/flights" target="_blank" data-tags="flights domestic international">
+        <div class="card-logo" style="background:#EDF7EE;color:#2E7D32;">C</div>
+        <div class="card-name">Cleartrip</div>
+        <div class="card-desc">Clean UI, Flipkart SuperCoins cashback</div>
+        <div class="card-tags"><span class="tag">Flipkart</span><span class="tag">Cashback</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.trivago.in" target="_blank" data-tags="flights hotels compare">
+        <div class="card-logo" style="background:#FFF3E0;color:#E65100;">T</div>
+        <div class="card-name">Trivago</div>
+        <div class="card-desc">Compare prices across 100+ booking sites</div>
+        <div class="card-tags"><span class="tag">Compare</span><span class="tag">Hotels</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.yatra.com/flights" target="_blank" data-tags="flights domestic international">
+        <div class="card-logo" style="background:#F3E5F5;color:#7B1FA2;">Y</div>
+        <div class="card-name">Yatra</div>
+        <div class="card-desc">Trusted since 2006, great holiday packages too</div>
+        <div class="card-tags"><span class="tag">Domestic</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.easemytrip.com" target="_blank" data-tags="flights domestic international cheap">
+        <div class="card-logo" style="background:#E0F2F1;color:#00695C;">E</div>
+        <div class="card-name">EaseMyTrip</div>
+        <div class="card-desc">Zero convenience fee on select bookings</div>
+        <div class="card-tags"><span class="tag green">Zero fee</span><span class="tag">Cheap</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.skyscanner.co.in" target="_blank" data-tags="flights compare international cheap">
+        <div class="card-logo" style="background:#E3F2FD;color:#0277BD;">S</div>
+        <div class="card-name">Skyscanner</div>
+        <div class="card-desc">Find cheapest days and months to fly</div>
+        <div class="card-tags"><span class="tag green">Best for Intl</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.google.com/travel/flights" target="_blank" data-tags="flights compare international">
+        <div class="card-logo" style="background:#F8F9FA;color:#4285F4;">G</div>
+        <div class="card-name">Google Flights</div>
+        <div class="card-desc">Price tracking, calendar view, no booking fees</div>
+        <div class="card-tags"><span class="tag">Free tool</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+ 
+  <!-- HOTELS -->
+  <div class="section" data-category="hotels" id="hotels">
+    <div class="section-header">
+      <span class="section-icon">🏨</span>
+      <h2 class="section-title">Hotels & Stays</h2>
+      <span class="section-count">7 sites</span>
+    </div>
+    <div class="cards-grid">
+      <a class="card" href="https://www.oyo.com" target="_blank" data-tags="hotels budget stays">
+        <div class="card-logo" style="background:#FFE8EC;color:#D50032;">O</div>
+        <div class="card-name">OYO Rooms</div>
+        <div class="card-desc">Budget stays across 800+ cities in India</div>
+        <div class="card-tags"><span class="tag green">Budget</span><span class="tag">Pan-India</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.booking.com" target="_blank" data-tags="hotels international stays">
+        <div class="card-logo" style="background:#E8F0FE;color:#003580;">B</div>
+        <div class="card-name">Booking.com</div>
+        <div class="card-desc">Worldwide hotels, apartments, villas & more</div>
+        <div class="card-tags"><span class="tag">Worldwide</span><span class="tag">Free cancel</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.airbnb.co.in" target="_blank" data-tags="hotels stays unique villas">
+        <div class="card-logo" style="background:#FFE8E3;color:#FF5A5F;">A</div>
+        <div class="card-name">Airbnb</div>
+        <div class="card-desc">Unique homes, farmhouses, treehouses</div>
+        <div class="card-tags"><span class="tag green">Unique stays</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.agoda.com" target="_blank" data-tags="hotels asia international">
+        <div class="card-logo" style="background:#E8F5E9;color:#1B5E20;">A</div>
+        <div class="card-name">Agoda</div>
+        <div class="card-desc">Great deals for Asia-Pacific hotels</div>
+        <div class="card-tags"><span class="tag">Asia best</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.hotels.com" target="_blank" data-tags="hotels stays rewards">
+        <div class="card-logo" style="background:#FFF8E1;color:#F57F17;">H</div>
+        <div class="card-name">Hotels.com</div>
+        <div class="card-desc">Collect nights, get 1 night free reward</div>
+        <div class="card-tags"><span class="tag">Rewards</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.stayzilla.com" target="_blank" data-tags="hotels homestay budget">
+        <div class="card-logo" style="background:#F3E5F5;color:#6A1B9A;">S</div>
+        <div class="card-name">Stayzilla</div>
+        <div class="card-desc">Homestays & budget stays across India</div>
+        <div class="card-tags"><span class="tag">Homestay</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.lemontrip.in" target="_blank" data-tags="hotels premium india">
+        <div class="card-logo" style="background:#FFFDE7;color:#F9A825;">L</div>
+        <div class="card-name">Lemon Tree</div>
+        <div class="card-desc">Premium mid-scale hotels across India</div>
+        <div class="card-tags"><span class="tag">Mid-scale</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+ 
+  <!-- TRAINS -->
+  <div class="section" data-category="trains" id="trains">
+    <div class="section-header">
+      <span class="section-icon">🚂</span>
+      <h2 class="section-title">Trains</h2>
+      <span class="section-count">4 sites</span>
+    </div>
+    <div class="cards-grid">
+      <a class="card" href="https://www.irctc.co.in" target="_blank" data-tags="trains irctc official">
+        <div class="card-logo" style="background:#E8F0FE;color:#1A237E;">I</div>
+        <div class="card-name">IRCTC Official</div>
+        <div class="card-desc">Official Indian Railways booking portal</div>
+        <div class="card-tags"><span class="tag green">Official</span><span class="tag">Tatkal</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.confirmtkt.com" target="_blank" data-tags="trains pnr status confirm">
+        <div class="card-logo" style="background:#E0F2F1;color:#004D40;">C</div>
+        <div class="card-name">ConfirmTkt</div>
+        <div class="card-desc">Waitlist prediction & train ticket booking</div>
+        <div class="card-tags"><span class="tag">WL predict</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.ixigo.com/trains" target="_blank" data-tags="trains pnr live status">
+        <div class="card-logo" style="background:#FCE4EC;color:#880E4F;">I</div>
+        <div class="card-name">ixigo</div>
+        <div class="card-desc">Live train tracking + PNR status</div>
+        <div class="card-tags"><span class="tag green">Live track</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.goibibo.com/trains" target="_blank" data-tags="trains booking">
+        <div class="card-logo" style="background:#E8F4FD;color:#1A6FB3;">G</div>
+        <div class="card-name">GoIbibo Trains</div>
+        <div class="card-desc">Train booking with Go Cash rewards</div>
+        <div class="card-tags"><span class="tag">Cashback</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+ 
+  <!-- BUSES -->
+  <div class="section" data-category="buses" id="buses">
+    <div class="section-header">
+      <span class="section-icon">🚌</span>
+      <h2 class="section-title">Buses</h2>
+      <span class="section-count">5 sites</span>
+    </div>
+    <div class="cards-grid">
+      <a class="card" href="https://www.redbus.in" target="_blank" data-tags="buses redbus popular">
+        <div class="card-logo" style="background:#FFEBEE;color:#C62828;">R</div>
+        <div class="card-name">redBus</div>
+        <div class="card-desc">India's #1 bus booking — 2000+ operators</div>
+        <div class="card-tags"><span class="tag green">Most popular</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.abhibus.com" target="_blank" data-tags="buses south india">
+        <div class="card-logo" style="background:#E8F5E9;color:#1B5E20;">A</div>
+        <div class="card-name">AbhiBus</div>
+        <div class="card-desc">Great for South India routes & APSRTC</div>
+        <div class="card-tags"><span class="tag">South India</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.makemytrip.com/bus-tickets" target="_blank" data-tags="buses makemytrip">
+        <div class="card-logo" style="background:#FFE9EC;color:#E63946;">M</div>
+        <div class="card-name">MakeMyTrip Bus</div>
+        <div class="card-desc">Bus tickets with MMT wallet cashback</div>
+        <div class="card-tags"><span class="tag">Cashback</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.ixigo.com/bus" target="_blank" data-tags="buses ixigo cheap">
+        <div class="card-logo" style="background:#FCE4EC;color:#880E4F;">I</div>
+        <div class="card-name">ixigo Bus</div>
+        <div class="card-desc">Lowest bus fares with seat map view</div>
+        <div class="card-tags"><span class="tag">Seat map</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.paytm.com/bus-tickets" target="_blank" data-tags="buses paytm cashback">
+        <div class="card-logo" style="background:#E3F2FD;color:#0277BD;">P</div>
+        <div class="card-name">Paytm Buses</div>
+        <div class="card-desc">UPI-friendly bus booking with cashback</div>
+        <div class="card-tags"><span class="tag">UPI</span><span class="tag">Cashback</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+ 
+  <!-- PACKAGES -->
+  <div class="section" data-category="packages" id="packages">
+    <div class="section-header">
+      <span class="section-icon">🌴</span>
+      <h2 class="section-title">Holiday Packages</h2>
+      <span class="section-count">6 sites</span>
+    </div>
+    <div class="cards-grid">
+      <a class="card" href="https://holidays.makemytrip.com" target="_blank" data-tags="packages holidays makemytrip">
+        <div class="card-logo" style="background:#FFE9EC;color:#E63946;">M</div>
+        <div class="card-name">MMT Holidays</div>
+        <div class="card-desc">Customizable packages with EMI options</div>
+        <div class="card-tags"><span class="tag green">Top pick</span><span class="tag">EMI</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.thomascook.in" target="_blank" data-tags="packages international premium">
+        <div class="card-logo" style="background:#E3F2FD;color:#0277BD;">T</div>
+        <div class="card-name">Thomas Cook</div>
+        <div class="card-desc">Premium international tour packages</div>
+        <div class="card-tags"><span class="tag">Premium</span><span class="tag">International</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.coxandkings.com" target="_blank" data-tags="packages luxury premium international">
+        <div class="card-logo" style="background:#F3E5F5;color:#6A1B9A;">C</div>
+        <div class="card-name">Cox & Kings</div>
+        <div class="card-desc">Legacy travel brand for luxury tours</div>
+        <div class="card-tags"><span class="tag">Luxury</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.yatra.com/holidays" target="_blank" data-tags="packages holidays domestic">
+        <div class="card-logo" style="background:#F3E5F5;color:#7B1FA2;">Y</div>
+        <div class="card-name">Yatra Holidays</div>
+        <div class="card-desc">Domestic & international holiday packages</div>
+        <div class="card-tags"><span class="tag">Domestic</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.thrillophilia.com" target="_blank" data-tags="packages adventure activities experiences">
+        <div class="card-logo" style="background:#FFF3E0;color:#E65100;">T</div>
+        <div class="card-name">Thrillophilia</div>
+        <div class="card-desc">Adventure tours, treks, and experiences</div>
+        <div class="card-tags"><span class="tag green">Adventure</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.kesari.in" target="_blank" data-tags="packages group tours india international">
+        <div class="card-logo" style="background:#E8F5E9;color:#1B5E20;">K</div>
+        <div class="card-name">Kesari Tours</div>
+        <div class="card-desc">Group tours, pilgrimages & cultural trips</div>
+        <div class="card-tags"><span class="tag">Group tours</span></div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+ 
+</main>
+ 
+<footer>
+  Built with ♥ &nbsp;|&nbsp; WrapYourTrip — All travel sites, one place
+</footer>
+ 
+<script>
+  let activeTab = 'all';
+ 
+  function filterByTab(el, category) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    activeTab = category;
+    applyFilters();
+  }
+ 
+  function filterCards() {
+    applyFilters();
+  }
+ 
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const sections = document.querySelectorAll('.section');
+ 
+    sections.forEach(section => {
+      const cat = section.dataset.category;
+      const showSection = (activeTab === 'all' || activeTab === cat);
+ 
+      if (!showSection) {
+        section.classList.add('hidden');
+        return;
+      }
+ 
+      section.classList.remove('hidden');
+ 
+      if (query) {
+        const cards = section.querySelectorAll('.card');
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const name = card.querySelector('.card-name').textContent.toLowerCase();
+          const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+          const tags = card.dataset.tags || '';
+          const match = name.includes(query) || desc.includes(query) || tags.includes(query);
+          card.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        section.classList.toggle('hidden', visibleCount === 0);
+      } else {
+        section.querySelectorAll('.card').forEach(c => c.classList.remove('hidden'));
+      }
+    });
+  }
+ 
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
