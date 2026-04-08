@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WrapYourTrip — All Travel Sites, One Place</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f9f8f5;
+    --surface: #ffffff;
+    --border: #e8e5df;
+    --text: #1a1916;
+    --muted: #7a7670;
+    --accent: #2d5a3d;
+    --accent-light: #eef4f0;
+    --tag-bg: #f2f0eb;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1100px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--accent); letter-spacing: -0.3px; }
+  .logo span { color: var(--text); }
+  nav { display: flex; gap: 8px; }
+  nav a { font-size: 13px; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: background 0.15s, color 0.15s; }
+  nav a:hover { background: var(--tag-bg); color: var(--text); }
+  .hero { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem 2.5rem; text-align: center; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 400; line-height: 1.15; color: var(--text); letter-spacing: -0.5px; margin-bottom: 1rem; }
+  .hero p { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 2rem; line-height: 1.6; }
+  .search-bar { display: flex; align-items: center; background: var(--surface); border: 1.5px solid var(--border); border-radius: 50px; padding: 8px 8px 8px 20px; max-width: 440px; margin: 0 auto; gap: 8px; box-shadow: var(--shadow); }
+  .search-bar input { flex: 1; border: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 14px; background: transparent; color: var(--text); }
+  .search-btn { background: var(--accent); color: white; border: none; border-radius: 50px; padding: 8px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
+  .filter-tabs { max-width: 1100px; margin: 0 auto; padding: 0 2rem 1.5rem; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .filter-tab { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 50px; border: 1.5px solid var(--border); background: var(--surface); cursor: pointer; transition: all 0.15s; color: var(--muted); user-select: none; }
+  .filter-tab.active, .filter-tab:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 2rem 4rem; }
+  .section { margin-bottom: 3rem; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.25rem 1rem; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 8px; transition: all 0.18s; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .card:hover { border-color: #c8c4bd; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.09); }
+  .card-logo { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; font-family: 'DM Serif Display', serif; }
+  .card-name { font-size: 14px; font-weight: 500; }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .tag { font-size: 10px; padding: 2px 7px; background: var(--tag-bg); color: var(--muted); border-radius: 4px; font-weight: 500; }
+  .tag.green { background: var(--accent-light); color: var(--accent); }
+  footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+  .hidden { display: none !important; }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: 1fr 1fr; } nav { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">WrapYour<span>Trip</span></div>
+    <nav>
+      <a href="#flights">Flights</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#trains">Trains</a>
+      <a href="#buses">Buses</a>
+      <a href="#packages">Packages</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">All travel sites, one place</p>
+  <h1>Find the best deals<br>without the hassle</h1>
+  <p>Browse and compare top travel booking sites — flights, hotels, trains, buses and holiday packages.</p>
+  <div class="search-bar">
+    <input type="text" placeholder="Search by site name..." id="searchInput" oninput="filterCards()">
+    <button class="search-btn">Search</button>
+  </div>
+</section>
+
+<div class="filter-tabs">
+  <div class="filter-tab active" onclick="filterByTab(this, 'all')">✦ All sites</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'flights')">✈ Flights</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'hotels')">🏨 Hotels</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'trains')">🚂 Trains</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'buses')">🚌 Buses</div>
+  <div class="filter-tab" onclick="filterByTab(this, 'packages')">🌴 Packages</div>
+</div>
+
+<main id="main">
+  <div class="section" data-category="flights" id="flights">
+    <div class="section-header"><h2 class="section-title">Flights</h2></div>
+    <div class="cards-grid">
+      <a class="card" href="https://bitli.in/ZaYYFlt" target="_blank" data-tags="flights mmt">
+        <div class="card-logo" style="background:#FFE9EC;color:#E63946;">M</div>
+        <div class="card-name">MakeMyTrip</div>
+        <div class="card-desc">India's largest travel platform</div>
+        <div class="card-tags"><span class="tag green">Affiliate</span></div>
+      </a>
+      <a class="card" href="https://bitli.in/6DiNsBb" target="_blank" data-tags="flights goibibo">
+        <div class="card-logo" style="background:#E8F4FD;color:#1A6FB3;">G</div>
+        <div class="card-name">GoIbibo</div>
+        <div class="card-desc">Instant discounts & rewards</div>
+        <div class="card-tags"><span class="tag green">Affiliate</span></div>
+      </a>
+      <a class="card" href="https://bitli.in/ZmdL7ru" target="_blank" data-tags="flights yatra">
+        <div class="card-logo" style="background:#F3E5F5;color:#7B1FA2;">Y</div>
+        <div class="card-name">Yatra</div>
+        <div class="card-desc">Trusted domestic flight deals</div>
+        <div class="card-tags"><span class="tag green">Affiliate</span></div>
+      </a>
+      </div>
+  </div>
+
+  <div class="section" data-category="hotels" id="hotels">
+    <div class="section-header"><h2 class="section-title">Hotels & Stays</h2></div>
+    <div class="cards-grid">
+      <a class="card" href="https://bitli.in/w4Y24pf" target="_blank" data-tags="hotels booking">
+        <div class="card-logo" style="background:#E8F0FE;color:#003580;">B</div>
+        <div class="card-name">Booking.com</div>
+        <div class="card-desc">Worldwide hotels & villas</div>
+        <div class="card-tags"><span class="tag green">Affiliate</span></div>
+      </a>
+      <a class="card" href="https://bitli.in/oyEf9Am" target="_blank" data-tags="hotels agoda">
+        <div class="card-logo" style="background:#E8F5E9;color:#1B5E20;">A</div>
+        <div class="card-name">Agoda</div>
+        <div class="card-desc">Best deals for Asia-Pacific</div>
+        <div class="card-tags"><span class="tag green">Affiliate</span></div>
+      </a>
+      <a class="card" href="https://www.oyo.com" target="_blank" data-tags="hotels oyo">
+        <div class="card-logo" style="background:#FFE8EC;color:#D50032;">O</div>
+        <div class="card-name">OYO Rooms</div>
+        <div class="card-desc">Budget stays across India</div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>Built with ♥ | WrapYourTrip — All travel sites, one place</footer>
+
+<script>
+  let activeTab = 'all';
+  function filterByTab(el, category) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    activeTab = category;
+    applyFilters();
+  }
+  function filterCards() { applyFilters(); }
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+      const cat = section.dataset.category;
+      const showSection = (activeTab === 'all' || activeTab === cat);
+      if (!showSection) { section.classList.add('hidden'); return; }
+      section.classList.remove('hidden');
+      const cards = section.querySelectorAll('.card');
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const name = card.querySelector('.card-name').textContent.toLowerCase();
+        const match = name.includes(query);
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+      section.classList.toggle('hidden', visibleCount === 0);
+    });
+  }
+</script>
+</body>
+</html>
